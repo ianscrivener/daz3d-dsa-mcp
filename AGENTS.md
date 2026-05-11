@@ -30,6 +30,8 @@ See project overview in [README.md](README.md).
 ## Coding Conventions For Future Changes
 
 - Use TypeScript for all Node.js server and bridge runtime code.
+- Use Biome for lint and formatting checks.
+- Use Vitest for unit and integration tests.
 - Prefer small modules and explicit interfaces between MCP layer and transport layer.
 - Add structured logging for poll lifecycle events:
   - connection open/close

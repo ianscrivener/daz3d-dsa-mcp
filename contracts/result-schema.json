@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BridgeResult",
+  "type": "object",
+  "required": ["request_id", "success", "status", "duration_ms", "completed_at"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "success": { "type": "boolean" },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "completed", "failed", "cancelled", "timed_out"]
+    },
+    "result": {},
+    "output": { "type": "array", "items": { "type": "string" } },
+    "error": { "type": ["string", "null"] },
+    "duration_ms": { "type": "number" },
+    "completed_at": { "type": "string" }
+  }
+}

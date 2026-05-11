@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "daz3d-dsa-mcp": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/main.js"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}

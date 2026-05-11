@@ -1,0 +1,9 @@
+// Shared helper for outbound bridge calls from DAZ Script.
+function bridgeGet(helper, url) {
+	return helper.get(url);
+}
+
+function bridgePost(helper, url, jsonBody) {
+	helper.setRequestHeader("Content-Type", "application/json");
+	return helper.post(url, jsonBody);
+}

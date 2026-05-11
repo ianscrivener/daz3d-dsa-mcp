@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BridgeCommand",
+  "type": "object",
+  "required": ["request_id", "type", "payload"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "execute_script",
+        "execute_script_file",
+        "run_named_operation",
+        "query_status",
+        "cancel_request"
+      ]
+    },
+    "payload": { "type": "object" }
+  }
+}

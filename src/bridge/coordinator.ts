@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
+import type { BridgeCommand, BridgeCommandType } from "../domain/commands/types";
+import type { BridgeResult, RequestStatus } from "../domain/results/types";
 import { InMemoryQueue } from "./queue/inMemoryQueue";
 import { RequestStore } from "./state/requestStore";
-import { BridgeCommand, BridgeCommandType } from "../domain/commands/types";
-import { BridgeResult, RequestStatus } from "../domain/results/types";
 
 export interface WorkerRegistration {
   workerName?: string;
@@ -96,7 +96,11 @@ export class BridgeCoordinator {
     return command;
   }
 
-  updateWorkerStatus(workerId: string, status: "idle" | "busy" | "unhealthy", currentRequestId?: string): WorkerInfo | undefined {
+  updateWorkerStatus(
+    workerId: string,
+    status: "idle" | "busy" | "unhealthy",
+    currentRequestId?: string,
+  ): WorkerInfo | undefined {
     const worker = this.workers.get(workerId);
     if (!worker) {
       return undefined;

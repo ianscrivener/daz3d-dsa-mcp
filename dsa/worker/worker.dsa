@@ -1,0 +1,84 @@
+// DAZ Script worker for MCP bridge long polling.
+// Load and run inside DAZ Studio Script IDE.
+
+function httpRequest(method, url, bodyJson) {
+	var helper = new DzHttpHelper();
+	helper.setRequestHeader("Content-Type", "application/json");
+
+	if (method === "GET") {
+		return helper.get(url);
+	}
+
+	return helper.post(url, bodyJson);
+}
+
+function parseJson(text) {
+	return JSON.parse(text);
+}
+
+function executeCommand(command) {
+	if (command.type === "run_named_operation" && command.payload.operation === "scene-render") {
+		// Render with current settings.
+		var mgr = App.getRenderMgr();
+		var ok = false;
+		if (mgr) {
+			ok = mgr.doRender();
+		}
+
+		return {
+			success: ok,
+			result: {
+				operation: "scene-render",
+				message: ok ? "Render started/completed" : "Render failed to start"
+			},
+			output: [],
+			error: ok ? null : "Render manager returned false"
+		};
+	}
+
+	return {
+		success: false,
+		result: null,
+		output: [],
+		error: "Unsupported command type"
+	};
+}
+
+function runWorker() {
+	var bridgeBase = "http://127.0.0.1:8787";
+	var registerBody = JSON.stringify({
+		worker_name: "daz-macos-main",
+		daz_version: App.versionString,
+		platform: "macOS",
+		capabilities: ["scene-render"]
+	});
+	var registerResponse = parseJson(httpRequest("POST", bridgeBase + "/worker/register", registerBody));
+	var workerId = registerResponse.worker_id;
+
+	print("Worker registered: " + workerId);
+
+	while (true) {
+		var pollResponseText = httpRequest("GET", bridgeBase + "/worker/poll?worker_id=" + workerId + "&timeout=25", "");
+		var pollResponse = parseJson(pollResponseText);
+
+		if (pollResponse.idle) {
+			continue;
+		}
+
+		var started = Date.now();
+		var execution = executeCommand(pollResponse);
+		var duration = Date.now() - started;
+		var resultBody = JSON.stringify({
+			request_id: pollResponse.request_id,
+			success: execution.success,
+			result: execution.result,
+			output: execution.output,
+			error: execution.error,
+			duration_ms: duration,
+			worker_id: workerId
+		});
+		httpRequest("POST", bridgeBase + "/worker/result", resultBody);
+	}
+}
+
+runWorker();

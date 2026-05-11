@@ -1,4 +1,4 @@
-import { BridgeCommand } from "../../domain/commands/types";
+import type { BridgeCommand } from "../../domain/commands/types";
 
 export class InMemoryQueue {
   private readonly queue: BridgeCommand[] = [];

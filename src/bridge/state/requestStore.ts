@@ -1,4 +1,4 @@
-import { BridgeResult, RequestStatus } from "../../domain/results/types";
+import type { BridgeResult, RequestStatus } from "../../domain/results/types";
 
 interface RequestRecord {
   requestId: string;
@@ -51,7 +51,10 @@ export class RequestStore {
     return this.records.get(requestId);
   }
 
-  async waitForTerminalStatus(requestId: string, timeoutMs: number): Promise<RequestRecord | undefined> {
+  async waitForTerminalStatus(
+    requestId: string,
+    timeoutMs: number,
+  ): Promise<RequestRecord | undefined> {
     const started = Date.now();
 
     while (Date.now() - started < timeoutMs) {
@@ -60,7 +63,12 @@ export class RequestStore {
         return undefined;
       }
 
-      if (record.status === "completed" || record.status === "failed" || record.status === "cancelled" || record.status === "timed_out") {
+      if (
+        record.status === "completed" ||
+        record.status === "failed" ||
+        record.status === "cancelled" ||
+        record.status === "timed_out"
+      ) {
         return record;
       }
 

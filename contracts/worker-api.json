@@ -1,0 +1,18 @@
+{
+  "worker_register": {
+    "method": "POST",
+    "path": "/worker/register"
+  },
+  "worker_poll": {
+    "method": "GET",
+    "path": "/worker/poll?worker_id={worker_id}&timeout=25"
+  },
+  "worker_result": {
+    "method": "POST",
+    "path": "/worker/result"
+  },
+  "worker_status": {
+    "method": "POST",
+    "path": "/worker/status"
+  }
+}

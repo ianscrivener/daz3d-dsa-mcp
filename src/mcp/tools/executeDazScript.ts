@@ -1,4 +1,4 @@
-import { ExecuteDazScriptInput } from "../schemas/executeDazScript";
+import type { ExecuteDazScriptInput } from "../schemas/executeDazScript";
 
 export interface ExecuteDazScriptResult {
   requestId: string;

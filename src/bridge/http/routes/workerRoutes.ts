@@ -1,4 +1,4 @@
-import { ServerResponse } from "node:http";
+import type { ServerResponse } from "node:http";
 
 export function writeNotFound(res: ServerResponse): void {
   res.statusCode = 404;
@@ -7,7 +7,9 @@ export function writeNotFound(res: ServerResponse): void {
 }
 
 export function writeJson(res: ServerResponse, body: unknown): void {
-  res.statusCode = 200;
+  if (!res.statusCode || res.statusCode === 0) {
+    res.statusCode = 200;
+  }
   res.setHeader("content-type", "application/json");
   res.end(JSON.stringify(body));
 }

@@ -1,0 +1,16 @@
+// Named operation script for rendering current scene with current render settings.
+function runSceneRenderOperation() {
+	var mgr = App.getRenderMgr();
+	if (!mgr) {
+		return {
+			success: false,
+			error: "Render manager unavailable"
+		};
+	}
+
+	var ok = mgr.doRender();
+	return {
+		success: ok,
+		error: ok ? null : "Render manager returned false"
+	};
+}

@@ -1,12 +1,14 @@
+import { createAppContext } from "./appContext";
 import { createBridgeServer } from "./bridge/http/server";
 import { createMcpServer } from "./mcp/server";
 
 async function main(): Promise<void> {
-  const bridge = createBridgeServer();
-  const mcp = createMcpServer();
+  const context = createAppContext();
+  const bridge = createBridgeServer(context);
+  const mcp = createMcpServer(context);
 
   bridge.start();
-  mcp.start();
+  await mcp.start();
 }
 
 main().catch((error) => {
