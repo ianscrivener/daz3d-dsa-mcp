@@ -1,0 +1,14 @@
+- `load-scene`: Load or merge DAZ Studio scene files
+- `batch-render`: Batch render multiple scenes with customizable options
+- `scene-render`: Render the current scene
+- `create-cam`: Create a new camera in the scene
+- `create-group`: Group selected nodes
+- `copy-camera`: Copy camera settings between cameras
+- `transform-copy`: Copy transforms (translate/rotate/scale) between nodes
+- `apply-pose`: Apply pose files to characters
+- `rotate-render`: Rotate object and render at intervals
+- `inc-scene`: Save scene with incremented filename
+- `product-list`: List products used in current scene
+- `save-subset`: Save selected items to scene subset file
+- `save-viewport`: Capture the active viewport to image files for a range of frames
+- `face-render-lora`: Render orbital camera angles around a figure's face for LoRA training image generation
